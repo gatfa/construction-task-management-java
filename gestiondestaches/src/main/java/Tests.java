@@ -73,9 +73,9 @@ public class Tests {
                         int score = scanner.nextInt();
                         scanner.nextLine(); // nettoyage
                         ((TacheComposite) parent).add(new TacheFeuille(idSousTache, nomSousTache, score));
-                        System.out.println("✅ Sous-tâche ajoutée.");
+                        System.out.println(" Sous-tâche ajoutée.");
                     } else {
-                        System.out.println("❌ Tâche parente non trouvée ou n’est pas composite.");
+                        System.out.println(" Tâche parente non trouvée ou n’est pas composite.");
                     }
                     break;
 
