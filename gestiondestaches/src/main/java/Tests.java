@@ -96,7 +96,7 @@ public class Tests {
 
                 case 7:
                     // quand en consulte tache,si ses sous-taches sont toutes Done, la tâche parente
-                    // passe automatiquement à Done.
+                    // passe automatiquement à Done
                     System.out.println("entrz id tache que vous voulez la consulter son score");
                     int idT = scanner.nextInt();
                     TacheComponent task = projet.rechercherTacheParId(projet, idT);
