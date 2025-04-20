@@ -147,9 +147,8 @@ public class Administrateur extends Utilisateur {
         System.out.println("8. Chercher une tache,et afficher ses détails");
         System.out.println("9. Chercher un outil,et afficher ses détails");
         System.out.println("10. Afficher listes des outils disponibles");
-        System.out.println("11. retour au menu principal");
-        System.out.println("12. voir l'avancememt d'une tâche");
-        System.out.println("13. Quitter");
+        System.out.println("11. Gestion des taches");
+        System.out.println("12. Quitter");
     }
 
 }

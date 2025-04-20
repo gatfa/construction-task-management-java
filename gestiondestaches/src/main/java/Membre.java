@@ -220,9 +220,8 @@ public class Membre extends Utilisateur {
         System.out.println("7. Terminer une tâche. ");
         System.out.println("8. Ajouter des commentaires à une tâche. ");
         System.out.println("9.  Voir vos informations et votre score. ");
-        System.out.println("10. retour au menu principal");
-        System.out.println("11. voir l'avancememt d'une tâche");
-        System.out.println("12. Quitter");
+        System.out.println("10. Gestion  des tâche");
+        System.out.println("11. Quitter");
     }
 
 }
