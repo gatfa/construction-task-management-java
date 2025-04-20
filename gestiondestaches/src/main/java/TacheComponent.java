@@ -200,7 +200,7 @@ abstract class TacheComponent {
     }
 
     // Méthode pour afficher les outils utilisés dans la tâche
-    public void afficherOutils(List<Outils> outils, Tache tache) {
+    public void afficherOutils(List<Outils> outils, TacheComponent tache) {
         if (outils.isEmpty()) {
             System.out.println("Aucun outil utilisé dans la tâche " + id);
         } else {
