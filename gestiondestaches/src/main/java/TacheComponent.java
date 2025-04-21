@@ -11,8 +11,7 @@ abstract class TacheComponent {
     protected EtatTache etat; // "Planned", "In Progress", "Done"
     protected TypeTache type;
     protected int score;
-
-    protected boolean professionnel = false; // un boolean true = professionnel sion basic
+    protected boolean professionnel = false; // un boolean true = professionnel sinon basic
     protected String duree;
     protected Optional<String> commentaire; // champ optionel peut etre vide
     protected int IdOrganisation;
@@ -20,9 +19,8 @@ abstract class TacheComponent {
     protected List<Rapport_Taches> rapports = new ArrayList<>();
     protected Membre createur;
     protected TacheComponent parent;
-
     // Pour la gestion de la séquence (si c'est une tâche principale)
-    protected List<TacheComponent> parentSequence; // -1 si tâche ordinaire
+    protected List<TacheComponent> parentSequence;
 
     public TacheComponent(int id, String nom, TypeTache type, String description, int idOrganisation, String date) {
         this.id = id;
@@ -173,9 +171,8 @@ abstract class TacheComponent {
         throw new UnsupportedOperationException("getChild() n'est pas supporté par ce composant.");
     }
 
-    /**
-     * Méthode pour démarrer la tâche.
-     */
+    // Méthode pour démarrer la tâche.
+
     public void startTache() {
         if (etat.equals(EtatTache.PLANNED)) {
             etat = EtatTache.IN_PROGRESS;
@@ -185,11 +182,14 @@ abstract class TacheComponent {
         }
     }
 
+    // ajouter rapport
+
     public void ajouterRapport(List<Rapport_Taches> rapport) {
         this.rapports.addAll(rapport);
     }
 
     // Ajouter un outil à la tâche après l'avoir emprunté
+
     public void ajouterOutil(Outils outil) {
         if (!outils.contains(outil)) {
             outils.add(outil);
@@ -212,6 +212,7 @@ abstract class TacheComponent {
     }
 
     // Méthode pour récupérer les outils associés à une tâche donnée
+
     public List<Outils> getOutilsTache(List<OutilAssigne> outilsAssignes, List<Outils> outils, int idTache) {
         List<Outils> outilsAssocies = new ArrayList<>();
 
@@ -230,6 +231,7 @@ abstract class TacheComponent {
     }
 
     // recuperer les rapports d'une tache
+
     public List<Rapport_Taches> getRapports(List<Rapport_Taches> rapports, int idTache) {
         List<Rapport_Taches> rapportTache = new ArrayList<>();
 
@@ -249,6 +251,7 @@ abstract class TacheComponent {
     }
 
     // pour comaprer deux tache ,2 outils avec le meme id sont equals
+
     @Override
     public boolean equals(Object obj) {
 
@@ -293,31 +296,6 @@ abstract class TacheComponent {
     public TacheComponent getParent() {
         return parent;
     }
-    /*
-     * private void metAJourEtatSelonEnfants() {
-     * if (!enfants.isEmpty()
-     * && enfants.stream().allMatch(c -> c.etat == EtatTache.DONE)) {
-     * this.etat = EtatTache.DONE;
-     * if (parent != null) {
-     * parent.metAJourEtatSelonEnfants();
-     * }
-     * }
-     * }
-     */
-
-    public abstract int getScore();
-
-    public abstract List<TacheComponent> getSousTaches();
-
-    public abstract double getAvancement();
-
-    public abstract void refreshEtat();
-
-    public abstract void afficher();
-
-    protected void doneSubTaches() {
-        // A surcharger dans TacheComposite.
-    }
 
     public void afficherTaches(TacheComponent tache, String prefixe) {
         System.out.println(prefixe + "- " + tache.getId() + " , " + tache.getNom() + " | État : " + tache.getEtat()
@@ -345,6 +323,17 @@ abstract class TacheComponent {
         return null;
     }
 
-    protected abstract void changerEtat(EtatTache done);
+    // abstract methodes a implimenter par les sous classes
 
+    public abstract int getScore();
+
+    public abstract List<TacheComponent> getSousTaches();
+
+    public abstract double getAvancement();
+
+    public abstract void refreshEtat();
+
+    public abstract void afficher();
+
+    protected abstract void changerEtat(EtatTache done);
 }

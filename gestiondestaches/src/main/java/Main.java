@@ -342,7 +342,7 @@ public class Main {
             projet.add(tache);
         }
 
-        while (!retour) {
+        while (retour) {
             System.out.println("\n=== MENU ===");
             System.out.println("1. Voir score et avancement global");
             System.out.println("2. Lister toutes les tâches");
@@ -351,7 +351,7 @@ public class Main {
             System.out.println("5. Afficher score d'une tache");
             System.out.println("6. Afficher l'avancement d'une tache");
             System.out.println("7. consulter tache");
-            System.out.println("0. Retourner au menu principal");
+            System.out.println("0. Quitter");
 
             int choix = scanner.nextInt();
             scanner.nextLine();
@@ -379,23 +379,69 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("Entrez l id de la tâche parente :");
+                    System.out.println("Entrez l'id de la tâche parente :");
                     int nomParent = scanner.nextInt();
-                    scanner.nextLine();
+                    scanner.nextLine(); // flush
                     TacheComponent parent = projet.rechercherTacheParId(projet, nomParent);
+
                     if (parent instanceof TacheComposite) {
+                        // Demander le nom de la nouvelle sous-tâche
                         System.out.print("Nom de la nouvelle sous-tâche : ");
                         String nomSousTache = scanner.nextLine();
-                        System.out.print(" id de nouvelle sous-tâche : ");
+
+                        // Demander l'ID de la nouvelle sous-tâche
+                        System.out.print("ID de la nouvelle sous-tâche : ");
                         int idSousTache = scanner.nextInt();
-                        scanner.nextLine();
-                        System.out.print("Score de la nouvelle sous-tâche : ");
-                        int score = scanner.nextInt();
-                        scanner.nextLine(); // nettoyage
-                        ((TacheComposite) parent).add(new TacheFeuille(idSousTache, nomSousTache, score));
-                        System.out.println(" Sous-tâche ajoutée.");
+                        scanner.nextLine(); // flush
+
+                        // Choisir le type de la sous-tâche (simple ou composite)
+                        System.out.println("Choisissez le type de la sous-tâche :");
+                        System.out.println("1 - Tache Simple (TacheFeuille)");
+                        System.out.println("2 - Tache Composite (TacheComposite)");
+
+                        int choixSousTache = scanner.nextInt();
+                        scanner.nextLine(); // flush
+
+                        // Choisir le type de tâche (BASIC, PROFESSIONNEL, MEDIUM)
+                        System.out.println("Choisissez le type de tâche :");
+                        System.out.println("1 - BASIC");
+                        System.out.println("2 - PROFESSIONNEL");
+                        System.out.println("3 - MEDIUM");
+
+                        int choixT = scanner.nextInt();
+                        scanner.nextLine(); // flush
+                        TypeTache typeChoisi;
+                        switch (choixT) {
+                            case 1 -> typeChoisi = TypeTache.BASIC;
+                            case 2 -> typeChoisi = TypeTache.PROFESSIONNEL;
+                            case 3 -> typeChoisi = TypeTache.MEDIUM;
+                            default -> {
+                                System.out.println("Choix invalide, BASIC sélectionné par défaut.");
+                                typeChoisi = TypeTache.BASIC;
+                            }
+                        }
+
+                        int score = typeChoisi.getPoints();
+
+                        // Créer la sous-tâche selon le type choisi (simple ou composite)
+                        if (choixSousTache == 1) {
+                            // Ajouter une sous-tâche simple (TacheFeuille)
+                            TacheFeuille nouvelleSousTache = new TacheFeuille(idSousTache, nomSousTache, score,
+                                    typeChoisi);
+                            ((TacheComposite) parent).add(nouvelleSousTache);
+                            System.out.println("Sous-tâche simple ajoutée.");
+                        } else if (choixSousTache == 2) {
+                            // Ajouter une sous-tâche composite (TacheComposite)
+                            TacheComposite nouvelleTacheComposite = new TacheComposite(idSousTache, nomSousTache, score,
+                                    typeChoisi);
+                            ((TacheComposite) parent).add(nouvelleTacheComposite);
+                            System.out.println("Sous-tâche composite ajoutée.");
+                        } else {
+                            System.out.println("Choix invalide, aucune sous-tâche ajoutée.");
+                        }
+
                     } else {
-                        System.out.println(" Tâche parente non trouvée ou n’est pas composite.");
+                        System.out.println("Tâche parente non trouvée ou n’est pas composite.");
                     }
                     break;
 
@@ -403,7 +449,12 @@ public class Main {
                     System.out.println("entrz l'id  de tache que vous voulez voir son score");
                     int idTacheScore = scanner.nextInt();
                     TacheComponent tacheScore = projet.rechercherTacheParId(projet, idTacheScore);
-                    tacheScore.getScore();
+                    if (tacheScore != null) {
+                        System.out.println("Tâche : " + tacheScore.getNom());
+                        System.out.println("Score : " + tacheScore.getScore());
+                    } else {
+                        System.out.println("Tâche introuvable.");
+                    }
                     break;
                 case 6:
                     System.out.println("entrz l'id de tache que vous voulez voir son avancement");
@@ -424,7 +475,7 @@ public class Main {
                     break;
 
                 case 0:
-                    System.out.println("Menu principal !");
+                    System.out.println("Au revoir !");
                     return;
 
                 default:

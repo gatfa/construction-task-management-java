@@ -19,7 +19,7 @@ public class TacheSequenceFactory {
 
         for (int i = 0; i < maxTaches; i++) {
             String nom = nomsTaches.get(i);
-            sequence.add(new TacheComposite(i + 1, nom, getScore(nom, type)));
+            sequence.add(new TacheComposite(i + 1, nom, Score(nom, type)));
         }
 
         // Lier la séquence à chaque tâche (utile pour activer la suivante)
@@ -35,7 +35,7 @@ public class TacheSequenceFactory {
         return sequence;
     }
 
-    private static int getScore(String nom, String type) {
+    private static int Score(String nom, String type) {
         boolean pro = type.equalsIgnoreCase("Professionnel");
         return switch (nom) {
             case "Préparation du Site" -> pro ? 18 : 5;
