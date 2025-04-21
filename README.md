@@ -59,13 +59,11 @@ $git clone https://gitlab.info.uqam.ca/griou.lamia/projet3_partie_1.git
   1. Voir score et avancement global.
   2. Lister toutes les tâches
   3. Marquer une sous-tâche comme terminée
-  4. 4. Ajouter une sous-tâche
+  4. Ajouter une sous-tâche
   5. Afficher score d'une tache
   6. Afficher l'avancement d'une tache
   7. consulter tache
   0. Quitter
-
-(./gestiondestaches/src/main/ressources/imagesTests/Menu.png)
 
  
 Le système permet de :
