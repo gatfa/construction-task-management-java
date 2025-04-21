@@ -65,6 +65,7 @@ $git clone https://gitlab.info.uqam.ca/griou.lamia/projet3_partie_1.git
   7. consulter tache
   0. Quitter
 
+![Menu.](./gestiondestaches/src/main/ressources/imagesTests/Menu.png)
  
 Le système permet de :
 
