@@ -12,15 +12,23 @@ class TacheFeuille extends TacheComponent {
         super(id, nom, score);
     }
 
+    public TacheFeuille(int id, String nom, int score, TypeTache type) {
+        super(id, nom, score);
+        this.type = type;
+    }
+
     public TacheFeuille(int id, String nom) {
         super(id, nom);
-        this.basicScore = basicScore;
-        this.proScore = proScore;
+    }
+
+    @Override
+    public void setEtat(EtatTache etat) {
+        this.etat = etat;
     }
 
     @Override
     public int getScore() {
-        return professionnel ? proScore : basicScore;
+        return type.getPoints();
     }
 
     @Override
@@ -35,11 +43,6 @@ class TacheFeuille extends TacheComponent {
     @Override
     public List<TacheComponent> getSousTaches() {
         return null; // Pas de sous-tâches pour une feuille
-    }
-
-    @Override
-    public void doneSubTaches() {
-        System.out.println("la tache feuille n'a pas des sous taches");
     }
 
     @Override
@@ -64,8 +67,8 @@ class TacheFeuille extends TacheComponent {
     }
 
     @Override
-    protected void changerEtat(EtatTache done) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'changerEtat'");
+    public void changerEtat(EtatTache nouvelEtat) {
+        this.etat = nouvelEtat;
+        System.out.println("État de la tâche '" + getNom() + "' changé à : " + nouvelEtat);
     }
 }

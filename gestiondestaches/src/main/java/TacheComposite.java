@@ -4,7 +4,6 @@ import java.util.List;
 class TacheComposite extends TacheComponent {
 
     private List<TacheComponent> sousTaches = new ArrayList<>();
-    protected TacheComponent parent;
 
     public TacheComposite(int id, String nom, TypeTache type, String description, int idOrganisation, String date) {
         super(id, nom, type, description, idOrganisation, date);
@@ -12,6 +11,11 @@ class TacheComposite extends TacheComponent {
 
     public TacheComposite(int id, String nom, String description, TypeTache type) {
         super(id, nom, description, type);
+    }
+
+    public TacheComposite(int id, String nom, int score, TypeTache type) {
+        super(id, nom, score);
+        this.type = type;
     }
 
     public TacheComposite() {
@@ -34,6 +38,7 @@ class TacheComposite extends TacheComponent {
     @Override
     public void remove(TacheComponent t) {
         sousTaches.remove(t);
+
     }
 
     @Override
@@ -46,6 +51,7 @@ class TacheComposite extends TacheComponent {
 
     @Override
     public int getScore() {
+
         if (sousTaches.isEmpty()) {
             return this.score;
         }
