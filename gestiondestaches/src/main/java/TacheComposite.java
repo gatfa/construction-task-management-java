@@ -86,19 +86,6 @@ class TacheComposite extends TacheComponent {
                 .orElse(0.0);
     }
 
-    /**
-     * @Override
-     *           protected void doneSubTaches() {
-     *           for (TacheComponent tache : sousTaches) {
-     *           if (!tache.etat.equals(EtatTache.DONE)) {
-     *           tache.doneTache();
-     *           }
-     *           }
-     *           }
-     */
-
-    // Lorsqu'un utilisateur se connecte ou consulte l'état d'une tâche
-
     @Override
     public void refreshEtat() {
         for (TacheComponent tache : sousTaches) {

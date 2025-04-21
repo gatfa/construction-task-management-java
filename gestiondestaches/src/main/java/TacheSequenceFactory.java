@@ -49,7 +49,8 @@ public class TacheSequenceFactory {
         };
     }
 
-    // pour automatiser les taches
+    // pour automatiser les taches, changement d'états automatiquement
+
     public static void activerTacheSuivante(List<TacheComponent> sequence, TacheComponent tacheTerminee) {
         int index = sequence.indexOf(tacheTerminee);
         if (index != -1 && index + 1 < sequence.size()) {

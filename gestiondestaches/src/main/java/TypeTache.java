@@ -1,6 +1,6 @@
 enum TypeTache {
-    BASIC(5), // Pour Basic : score pour la première tâche en mode Basic
-    PROFESSIONNEL(18), // Pour Professionnel
+    BASIC(5),
+    PROFESSIONNEL(18),
     MEDIUM(18);
 
     private final int points;

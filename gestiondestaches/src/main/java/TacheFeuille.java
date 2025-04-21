@@ -2,8 +2,6 @@ import java.util.List;
 
 class TacheFeuille extends TacheComponent {
 
-    protected int basicScore, proScore;
-
     public TacheFeuille(int id, String nom, TypeTache type, String description, int idOrganisation, String date) {
         super(id, nom, type, description, idOrganisation, date);
     }
